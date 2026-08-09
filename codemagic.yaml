@@ -1,0 +1,21 @@
+workflows:
+  kasha-android:
+    name: Kasha Android APK
+    max_build_duration: 30
+
+    environment:
+      flutter: stable
+      groups:
+        - app_credentials
+
+    scripts:
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+
+      - name: Build APK
+        script: |
+          flutter build apk --release
+
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
